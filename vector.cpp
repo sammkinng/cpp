@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+bool compare(pair<int,int>p1,pair<int,int>p2){
+    return p1.first<p2.first;
+}
+
+int main()
+{
+// #ifndef ONLINE_JUD
+//     freopen("input.txt", "r", stdin);
+//     freopen("output.txt", "w", stdout);
+// #endif
+
+
+int arr[]={1,5,3,0,7,2,9};
+int n=sizeof(arr)/sizeof(arr[0]);
+vector<pair<int,int>> v;
+for(int i=0;i<n;i++){
+    v.push_back(make_pair(arr[i],i));
+}
+
+sort(v.begin(),v.end(),compare);
+for(int i=0;i<v.size();i++)
+arr[v[i].second]=i;
+
+for(int i=0;i<n;i++)
+cout<<arr[i]<<" ";
+
+
+return 0;}
