@@ -1,49 +1,41 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int merge(int arr[],int l,int mid,int r){
-    int n1=mid-l+1;
-    int n2=r-mid;
-    int a[n1],b[n2];
-    for(int i=0;i<n1;i++){
-        a[i]=arr[l+i];
-    }
-    for(int i=0;i<n2;i++){
-        b[i]=arr[mid+1+i];
-    }
-    int i=0,j=0,count=0;
-    
-    while(i<n1 && j<n2){
-        if(a[i]<b[j]){
-            i++;
+int merg(vector<int> &arr, int i, int m, int j) {
+        vector<int> a(arr.begin() + i, arr.begin() + m + 1);
+        vector<int> b(arr.begin() + m + 1, arr.begin() + j + 1);
+
+        int x = 0, y = 0, k = i, cnt = 0;
+        while (x < a.size() && y < b.size()) {
+            if (a[x] <= b[y]) {
+                arr[k++] = a[x++];
+            } else {
+                arr[k++] = b[y++];
+                cnt += a.size() - x; // count remaining elements in a
+            }
         }
-        else{
-            count+=n1-i;
-            j++;
-        }
+        while (x < a.size()) arr[k++] = a[x++];
+        while (y < b.size()) arr[k++] = b[y++];
+
+        return cnt;
     }
-    return count;
-}
 
-
-int inversions(int arr[],int l,int r){
-    int count=0;
-    if(l<r){
-        int mid=(l+r)/2;
-        count+=inversions(arr,l,mid);
-        count+=inversions(arr,mid+1,r);
-        count+=merge(arr,l,mid,r);
+    int ms(vector<int> &arr, int i, int j) {
+        if (i >= j) return 0;
+        int m = i + (j - i) / 2;
+        int ans = 0;
+        ans += ms(arr, i, m);
+        ans += ms(arr, m + 1, j);
+        ans += merg(arr, i, m, j);
+        return ans;
     }
-    return count;
-}
-
 
 int main()
 {
-    freopen("string/output.txt", "w", stdout);
+    freopen("output.txt", "w", stdout);
 
-int arr[5]={5,4,3,2,1};
-cout<<inversions(arr,0,4)<<endl;
+vector<int> arr={2,4,1,3,5};
+cout<<ms(arr,0,4)<<endl;
 
 
 
